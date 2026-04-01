@@ -2,7 +2,7 @@ from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, or_
 from sqlalchemy import func
-from src.models.user import User, UserRole
+from src.models.user import User
 
 
 class UserRepository:
@@ -37,14 +37,19 @@ class UserRepository:
         self, page_size: int, page: int, search: Optional[str]
     ) -> tuple[list[User], int]:
 
+        # base_query = (
+        #     select(User)
+        #     .where(User.isDeleted == False, User.role != UserRole.admin)
+        # )
+
         base_query = (
             select(User)
-            .where(User.isDeleted == False, User.role != UserRole.admin)
+            .where(User.isDeleted == False)
         )
         count_query = (
             select(func.count())
             .select_from(User)
-            .where(User.isDeleted == False, User.role != UserRole.admin)
+            .where(User.isDeleted == False)
         )
 
         if search:

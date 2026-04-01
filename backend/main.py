@@ -1,3 +1,4 @@
+from src.utils.redis import init_redis
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -15,6 +16,7 @@ async def lifespan(app: FastAPI):
     # Perform any startup tasks here
     print("Starting up the application...")
     await init_db()  # Initialize the database connection and create tables if needed
+    init_redis()  # Initialize Redis connection
     yield
     # Perform any shutdown tasks here
     print("Shutting down the application...")

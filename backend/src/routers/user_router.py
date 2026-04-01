@@ -1,3 +1,4 @@
+from src.schemas.user_schema import SendEmailSchema
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.utils.database import get_db
@@ -22,3 +23,11 @@ async def list_users(
 ):
     """Equivalent to UserController.listUsers() — admin only."""
     return await service.get_users(page, page_size, search)
+
+
+@router.post("/send-email")
+async def _send_email_router(
+    emailBody: SendEmailSchema,
+    service: UserService = Depends(_get_user_service),
+):
+    return await service.send_email_to_user(emailBody.email)
